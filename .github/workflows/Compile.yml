@@ -46,7 +46,7 @@ jobs:
       - name: Install Lua + LuaRocks
         run: |
           sudo apt-get update
-          sudo apt-get install -y lua5.4 luarocks
+          sudo apt-get install -y lua5.4 lua-cjson luarocks
 
       - name: Install Lua validator/test tools
         run: |
@@ -57,3 +57,7 @@ jobs:
         run: |
           export PATH="$HOME/.luarocks/bin:$PATH"
           luacheck .
+
+      - name: Test Lua scripts
+        working-directory: lua-modules
+        run: lua5.4 test_vulnerableapp_utility.lua
