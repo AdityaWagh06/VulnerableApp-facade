@@ -190,6 +190,12 @@ luacheck .
 
 Linter settings are in `.luacheckrc`, which already declares the `ngx` global from OpenResty.
 
+To run the merge tests (on Ubuntu, `sudo apt-get install lua5.4 lua-cjson`), from `lua-modules`:
+
+```bash
+lua5.4 test_vulnerableapp_utility.lua
+```
+
 
 ## Running tests and checks locally
 
@@ -211,14 +217,14 @@ Notes:
 - `npm run pretty` fixes formatting. It covers JS/JSX/TS/TSX/CSS under `src` and JS/CSS under `public`.
 - `lint` skips `public/GlobalUtility.js`, but `format:check` covers it.
 
-For Lua changes, run `luacheck .` in `lua-modules` as shown above.
+For Lua changes, run `luacheck .` and the merge tests in `lua-modules` as shown above.
 
 ### Continuous integration
 
 Every pull request to `main` runs the **Compile** workflow (`.github/workflows/Compile.yml`):
 
 - `react-test` runs `npm ci`, `npm run lint`, `npm run format:check`, `npm run build` and `npm run test -- --coverage`, then uploads coverage to Codecov.
-- `lua-validation` runs `luacheck` on `lua-modules`.
+- `lua-validation` runs `luacheck` and the merge tests on `lua-modules`.
 
 These should pass before you ask for a review. Running them locally first is quicker.
 
